@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - First version of the Prix repère gaz (CRE) integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather driver, example trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-prix-repere-gaz-cre/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-prix-repere-gaz-cre/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-prix-repere-gaz-cre/releases/tag/v1.1.0
