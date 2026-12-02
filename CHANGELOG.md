@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Prix repère gaz (CRE) integration, created from the Gladys JavaScript template.
+- Gas reference price device (GRDF zone): average price per kWh (TTC, HT) and yearly subscription, for heating and for cooking / hot water, read from the CRE page.
+- Scene trigger `new_price`, scene action `refresh_price` and `gas_price` dashboard widget.
+- France-only (`countries`), cloud transport, manifest and documentation in English, French, German and Spanish, new cover image.
+
+### Changed
+
+- SDK `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version, tests pass.
+
+### Removed
+
+- The template's demo devices, weather driver, example trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-prix-repere-gaz-cre/commits/main
