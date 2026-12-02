@@ -3,177 +3,240 @@
   "type": "device",
   "name": "Prix repère gaz (CRE)",
   "description": {
-    "en": "Prix repère mensuel publié par la CRE : calendrier mensuel pour toutes les offres gaz indexées…",
-    "fr": "Intégration Prix repère gaz (CRE) pour Gladys Assistant.",
-    "de": "Prix repère gaz (CRE)-Integration für Gladys Assistant.",
-    "es": "Integración de Prix repère gaz (CRE) para Gladys Assistant."
+    "en": "Monthly CRE gas reference price: heating and cooking prices per kWh",
+    "fr": "Prix repère mensuel du gaz publié par la CRE : chauffage et cuisson",
+    "de": "Monatlicher CRE-Gasreferenzpreis: Heizung und Kochen pro kWh",
+    "es": "Precio de referencia mensual del gas de la CRE: calefacción y cocina"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-prix-repere-gaz-cre:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-prix-repere-gaz-cre/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The CRE publishes the reference gas price once a month, for the GRDF zone. No account, no key: just pick how often to check.",
+        "fr": "La CRE publie le prix repère du gaz chaque mois, pour la zone GRDF. Pas de compte ni de clé : choisissez la fréquence de vérification.",
+        "de": "Die CRE veröffentlicht den Gas-Referenzpreis monatlich für das GRDF-Gebiet. Kein Konto, kein Schlüssel: Wählen Sie nur die Prüfhäufigkeit.",
+        "es": "La CRE publica el precio de referencia del gas cada mes, para la zona GRDF. Sin cuenta ni clave: elija la frecuencia de consulta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.cre.fr/consommateurs/prix-reperes-et-references/prix-repere-de-vente-de-gaz-naturel-a-destination-des-clients-residentiels.html",
+          "label": {
+            "en": "CRE reference price page",
+            "fr": "Page du prix repère de la CRE",
+            "de": "Seite des CRE-Referenzpreises",
+            "es": "Página del precio de referencia de la CRE"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "refresh_hours",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Check interval (hours)",
+        "fr": "Intervalle de vérification (heures)",
+        "de": "Prüfintervall (Stunden)",
+        "es": "Intervalo de consulta (horas)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "How often the CRE page is checked for a new grid.",
+        "fr": "Fréquence de consultation de la page CRE pour détecter une nouvelle grille.",
+        "de": "Wie oft die CRE-Seite auf ein neues Preisraster geprüft wird.",
+        "es": "Con qué frecuencia se consulta la página de la CRE para detectar una nueva tarifa."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. 6",
+        "fr": "ex. 6",
+        "de": "z. B. 6",
+        "es": "p. ej. 6"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 6,
+      "min": 1,
+      "max": 168
+    },
+    {
+      "key": "annual_consumption",
+      "type": "number",
+      "label": {
+        "en": "Yearly consumption (kWh)",
+        "fr": "Consommation annuelle (kWh)",
+        "de": "Jahresverbrauch (kWh)",
+        "es": "Consumo anual (kWh)"
+      },
+      "description": {
+        "en": "Used by the widget to estimate a yearly heating bill.",
+        "fr": "Sert au widget pour estimer une facture annuelle de chauffage.",
+        "de": "Wird vom Widget für eine Schätzung der jährlichen Heizkosten verwendet.",
+        "es": "Lo usa el widget para estimar la factura anual de calefacción."
+      },
+      "placeholder": {
+        "en": "e.g. 12000",
+        "fr": "ex. 12000",
+        "de": "z. B. 12000",
+        "es": "p. ej. 12000"
+      },
+      "required": false,
+      "default": 12000,
+      "min": 1000,
+      "max": 100000
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_cre",
+      "label": {
+        "en": "Test the CRE connection",
+        "fr": "Tester la connexion à la CRE",
+        "de": "CRE-Verbindung testen",
+        "es": "Probar la conexión con la CRE"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_price",
+      "label": {
+        "en": "New reference price",
+        "fr": "Nouveau prix repère",
+        "de": "Neuer Referenzpreis",
+        "es": "Nuevo precio de referencia"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The CRE published the grid of a new month.",
+        "fr": "La CRE a publié la grille d’un nouveau mois.",
+        "de": "Die CRE hat das Preisraster eines neuen Monats veröffentlicht.",
+        "es": "La CRE ha publicado la tarifa de un nuevo mes."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "period",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Period (YYYY-MM)",
+            "fr": "Période (AAAA-MM)",
+            "de": "Zeitraum (JJJJ-MM)",
+            "es": "Periodo (AAAA-MM)"
+          }
+        },
+        {
+          "key": "heating_price",
+          "type": "number",
+          "label": {
+            "en": "Heating price per kWh (TTC)",
+            "fr": "Prix chauffage par kWh (TTC)",
+            "de": "Heizpreis pro kWh (brutto)",
+            "es": "Precio calefacción por kWh (con IVA)"
+          }
+        },
+        {
+          "key": "cooking_price",
+          "type": "number",
+          "label": {
+            "en": "Cooking price per kWh (TTC)",
+            "fr": "Prix cuisson par kWh (TTC)",
+            "de": "Kochpreis pro kWh (brutto)",
+            "es": "Precio cocina por kWh (con IVA)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_price",
+      "label": {
+        "en": "Refresh the reference price",
+        "fr": "Actualiser le prix repère",
+        "de": "Referenzpreis aktualisieren",
+        "es": "Actualizar el precio de referencia"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Download the current CRE grid and update the sensors.",
+        "fr": "Télécharge la grille CRE actuelle et met à jour les capteurs.",
+        "de": "Lädt das aktuelle CRE-Raster und aktualisiert die Sensoren.",
+        "es": "Descarga la tarifa actual de la CRE y actualiza los sensores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "period",
+          "type": "string",
+          "label": {
+            "en": "Period (YYYY-MM)",
+            "fr": "Période (AAAA-MM)",
+            "de": "Zeitraum (JJJJ-MM)",
+            "es": "Periodo (AAAA-MM)"
+          }
+        },
+        {
+          "key": "heating_price",
+          "type": "number",
+          "label": {
+            "en": "Heating price per kWh (TTC)",
+            "fr": "Prix chauffage par kWh (TTC)",
+            "de": "Heizpreis pro kWh (brutto)",
+            "es": "Precio calefacción por kWh (con IVA)"
+          }
+        },
+        {
+          "key": "cooking_price",
+          "type": "number",
+          "label": {
+            "en": "Cooking price per kWh (TTC)",
+            "fr": "Prix cuisson par kWh (TTC)",
+            "de": "Kochpreis pro kWh (brutto)",
+            "es": "Precio cocina por kWh (con IVA)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "gas_price",
+      "label": {
+        "en": "Gas reference price",
+        "fr": "Prix repère gaz",
+        "de": "Gas-Referenzpreis",
+        "es": "Precio de referencia del gas"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current CRE grid: heating and cooking prices, yearly estimate.",
+        "fr": "Grille CRE actuelle : prix chauffage et cuisson, estimation annuelle.",
+        "de": "Aktuelles CRE-Raster: Heiz- und Kochpreise, Jahresschätzung.",
+        "es": "Tarifa actual de la CRE: precios de calefacción y cocina, estimación anual."
+      },
+      "icon": "flame",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

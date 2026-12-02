@@ -1,20 +1,28 @@
 # Prix repère gaz (CRE)
 
-Prix repère mensuel publié par la CRE : calendrier mensuel pour toutes les offres gaz indexées…
+The monthly reference gas price published by the CRE (French energy regulator), for the GRDF zone (about 95 % of residential customers). Useful to compare it with your own gas offer, or to follow gas offers indexed on it. France only, cloud access, no account and no API key.
 
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
 2. Search for **Prix repère gaz (CRE)** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+3. Wait for the container to start, then add the **Gas reference price (CRE)** device from the discovery list.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+- **Check interval (hours)**: how often the CRE page is checked (the grid changes once a month). Default 6.
+- **Yearly consumption (kWh)**: used by the widget to estimate a yearly heating bill. Default 12000.
+- **Test the CRE connection** button: downloads the grid and shows the period read.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The device holds six read-only sensors, in euros, with history: average price per kWh (TTC and HT) and yearly subscription (TTC) for **heating** and for **cooking / hot water**. TTC means including taxes, HT excluding taxes.
+
+## Scenes and dashboards
+
+- **Trigger "New reference price"**: fires once when the CRE publishes a new month. Variables: `period` (YYYY-MM), `heating_price` and `cooking_price` (€/kWh TTC). It does not fire the first time the integration starts.
+- **Action "Refresh the reference price"**: downloads the grid now. Outputs: `period`, `heating_price`, `cooking_price`.
+- **Widget "Gas reference price"**: period, heating and cooking prices, a yearly heating estimate and a refresh button.
 
 ## Help
 
